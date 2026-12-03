@@ -39,8 +39,7 @@ def ejecutar(cliente, reiniciar: bool = False) -> list[str]:
         if auth.credentials.find_one({"_id": u["user_id"]}):
             continue
         auth.credentials.insert_one({"_id": u["user_id"], "email": u["email"], "password_hash": hash_clave(u["password"]),
-                                     "roles": u["roles"], "activo": True, "intentos_fallidos": 0,
-                                     "bloqueado_hasta": None, "creado_en": ahora})
+                                     "roles": u["roles"], "activo": True, "creado_en": ahora})
         clients.clients.update_one({"user_id": u["user_id"]}, {"$setOnInsert": {
             "user_id": u["user_id"], "nombre": u["nombre"], "email": u["email"], "telefono": u["telefono"],
             "creado_en": ahora}}, upsert=True)

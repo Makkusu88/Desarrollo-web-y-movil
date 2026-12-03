@@ -1,4 +1,6 @@
+import threading
 from concurrent import futures
+from datetime import timedelta
 
 import grpc
 from pymongo.errors import DuplicateKeyError
@@ -81,20 +83,28 @@ class InventoryServicer(pb_grpc.InventoryServiceServicer):
             existente = self.db.reservations.find_one({"_id": request.order_id})
             return pb.ReservationResponse(order_id=request.order_id, status=existente["status"])
 
-        # 2) Descuento atómico por producto; si uno falla se revierten los anteriores.
-        aplicados = []
+        # 2) Descuento atómico por producto. El mismo update deja la marca
+        #    reservas_aplicadas = order_id en el documento del producto, así que
+        #    descuento y marca ocurren juntos o no ocurren. Si el proceso cae a
+        #    mitad del ciclo, recuperar_reservas() sabe exactamente qué revertir.
         for producto_id, qty in cantidades.items():
             res = self.db.products.update_one(
-                {"_id": producto_id, "eliminado": {"$ne": True}, "stock": {"$gte": qty}},
-                {"$inc": {"stock": -qty}})
+                {"_id": producto_id, "eliminado": {"$ne": True}, "stock": {"$gte": qty},
+                 "reservas_aplicadas": {"$ne": request.order_id}},
+                {"$inc": {"stock": -qty}, "$push": {"reservas_aplicadas": request.order_id}})
             if res.modified_count == 0:
-                for pid, q in aplicados:
-                    self.db.products.update_one({"_id": pid}, {"$inc": {"stock": q}})
-                self.db.reservations.delete_one({"_id": request.order_id})
+                revertir_reserva(self.db, request.order_id, cantidades)
+                self.db.reservations.delete_one({"_id": request.order_id, "status": "PENDING"})
                 nombre = (self.db.products.find_one({"_id": producto_id}, {"nombre": 1}) or {}).get("nombre", producto_id)
                 context.abort(grpc.StatusCode.RESOURCE_EXHAUSTED, f"Stock insuficiente para {nombre}")
-            aplicados.append((producto_id, qty))
-        self.db.reservations.update_one({"_id": request.order_id}, {"$set": {"status": "ACTIVE"}})
+
+        # 3) Solo pasa a ACTIVE si sigue PENDING (la recuperación no la reclamó).
+        activada = self.db.reservations.update_one({"_id": request.order_id, "status": "PENDING"},
+                                                   {"$set": {"status": "ACTIVE"}})
+        if activada.modified_count == 0:
+            revertir_reserva(self.db, request.order_id, cantidades)
+            context.abort(grpc.StatusCode.ABORTED, "La reserva no pudo completarse, reintenta")
+        quitar_marcas(self.db, request.order_id, cantidades)
         return pb.ReservationResponse(order_id=request.order_id, status="ACTIVE")
 
     def ReleaseReservation(self, request, context):
@@ -123,6 +133,62 @@ class InventoryServicer(pb_grpc.InventoryServiceServicer):
         return pb.ReservationResponse(order_id=request.order_id, status="COMMITTED")
 
 
+# --- Reservas a medio aplicar ---------------------------------------------------
+
+ANTIGUEDAD_RECUPERACION_S = 60  # muy por sobre el deadline de 2 s que usa orders
+INTERVALO_RECUPERACION_S = 30
+
+
+def revertir_reserva(db, order_id: str, cantidades: dict[int, int]):
+    """Devuelve el stock solo en los productos que aún tienen la marca de la
+    reserva. Es idempotente: ejecutarla dos veces no devuelve stock dos veces."""
+    for pid, qty in cantidades.items():
+        db.products.update_one({"_id": pid, "reservas_aplicadas": order_id},
+                               {"$inc": {"stock": qty}, "$pull": {"reservas_aplicadas": order_id}})
+
+
+def quitar_marcas(db, order_id: str, cantidades: dict[int, int]):
+    db.products.update_many({"_id": {"$in": list(cantidades)}}, {"$pull": {"reservas_aplicadas": order_id}})
+
+
+def recuperar_reservas(db, antiguedad_s: int = ANTIGUEDAD_RECUPERACION_S) -> int:
+    """Revierte reservas que quedaron PENDING (el proceso cayó entre el descuento
+    y la activación) y limpia marcas sobrantes. Devuelve cuántas revirtió."""
+    limite = ahora() - timedelta(seconds=antiguedad_s)
+    revertidas = 0
+    while True:
+        # Reclamo atómico: dos instancias no pueden revertir la misma reserva.
+        reserva = db.reservations.find_one_and_update(
+            {"status": "PENDING", "creado_en": {"$lt": limite}}, {"$set": {"status": "FAILED"}})
+        if not reserva:
+            break
+        cantidades = {it["product_id"]: it["qty"] for it in reserva["items"]}
+        revertir_reserva(db, reserva["_id"], cantidades)
+        db.reservations.delete_one({"_id": reserva["_id"], "status": "FAILED"})
+        revertidas += 1
+        log("inventory", "reserva_recuperada", order_id=reserva["_id"])
+    # Reclamadas en una ejecución anterior que se cortó antes de terminar.
+    for reserva in db.reservations.find({"status": "FAILED"}):
+        revertir_reserva(db, reserva["_id"], {it["product_id"]: it["qty"] for it in reserva["items"]})
+        db.reservations.delete_one({"_id": reserva["_id"], "status": "FAILED"})
+        revertidas += 1
+    # Marcas de reservas que sí quedaron ACTIVE/COMMITTED/RELEASED: solo se quitan.
+    for prod in db.products.find({"reservas_aplicadas.0": {"$exists": True}}, {"reservas_aplicadas": 1}):
+        for order_id in prod["reservas_aplicadas"]:
+            estado = (db.reservations.find_one({"_id": order_id}, {"status": 1}) or {}).get("status")
+            if estado in ("ACTIVE", "COMMITTED", "RELEASED"):
+                db.products.update_one({"_id": prod["_id"]}, {"$pull": {"reservas_aplicadas": order_id}})
+    return revertidas
+
+
+def _ciclo_recuperacion(db, detener: threading.Event):
+    while not detener.wait(INTERVALO_RECUPERACION_S):
+        try:
+            recuperar_reservas(db)
+        except Exception as exc:  # noqa: BLE001 - el ciclo no debe morir
+            log("inventory", "recuperacion_error", error=type(exc).__name__)
+
+
 def iniciar(db, secretos) -> grpc.Server:
     credenciales = grpc.ssl_server_credentials(
         [(secretos.get("grpc_server_key").encode(), secretos.get("grpc_server_cert").encode())],
@@ -133,6 +199,10 @@ def iniciar(db, secretos) -> grpc.Server:
                                     ("grpc.max_send_message_length", 256 * 1024)])
     pb_grpc.add_InventoryServiceServicer_to_server(InventoryServicer(db), servidor)
     servidor.add_secure_port(f"127.0.0.1:{PUERTOS['inventory_grpc']}", credenciales)
+    recuperar_reservas(db)  # antes de aceptar llamadas: deja el stock consistente
     servidor.start()
     log("inventory", "grpc_iniciado", puerto=PUERTOS["inventory_grpc"])
+    detener = threading.Event()
+    threading.Thread(target=_ciclo_recuperacion, args=(db, detener), daemon=True).start()
+    servidor.detener_recuperacion = detener
     return servidor

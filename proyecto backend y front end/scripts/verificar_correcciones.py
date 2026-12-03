@@ -137,7 +137,8 @@ def punto5_bloqueo_atomico():
 # 6 ---------------------------------------------------------------------------
 def punto6_colision_id():
     fuente = (RAIZ / "backend" / "orders_service" / "main.py").read_text(encoding="utf-8")
-    ok = "Colisión del identificador aleatorio" in fuente and "if idempotency_key else None" in fuente
+    ok = ("Colisión del identificador aleatorio" in fuente
+          and 'raise HTTPException(409, "No fue posible registrar el pedido' in fuente)
     informar("6. Orders: colisión de ID de pedido responde 409 en vez de 500", ok,
              "no se puede provocar desde fuera (1 en 4 300 millones); se verifica que el manejo esté en el código. "
              "La idempotencia normal la prueba test_idempotency_key_evita_pedidos_duplicados.")

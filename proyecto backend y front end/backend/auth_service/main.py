@@ -95,6 +95,9 @@ def iniciar(app):
     db.sessions.create_index("expires_at", expireAfterSeconds=0)
     db.sessions.create_index("user_id")
     db.reset_tokens.create_index("expires_at", expireAfterSeconds=0)
+    # Intentos fallidos por email (exista o no la cuenta). La clave es un hash del
+    # email, así la colección no guarda direcciones que nadie registró.
+    db.intentos_login.create_index("expires_at", expireAfterSeconds=0)
     app.state.db = db
     OUTBOX.mkdir(parents=True, exist_ok=True)
 
@@ -114,7 +117,7 @@ def registrar(datos: RegistroIn, request: Request):
     try:
         db.credentials.insert_one({
             "_id": user_id, "email": datos.email, "password_hash": hash_clave(datos.password),
-            "roles": ["cliente"], "activo": True, "intentos_fallidos": 0, "bloqueado_hasta": None,
+            "roles": ["cliente"], "activo": True,
             "creado_en": ahora(),
         })
     except DuplicateKeyError:
@@ -130,27 +133,39 @@ def registrar(datos: RegistroIn, request: Request):
     return {"user_id": user_id, "email": datos.email}
 
 
+def registrar_fallo(db, clave_email: str, request: Request):
+    """Cuenta el intento fallido con $inc atómico (intentos simultáneos no se
+    pisan) y bloquea el email al llegar a MAX_INTENTOS."""
+    momento = ahora()
+    registro = db.intentos_login.find_one_and_update(
+        {"_id": clave_email},
+        {"$inc": {"intentos": 1}, "$set": {"expires_at": momento + timedelta(minutes=BLOQUEO_MIN * 2)}},
+        upsert=True, return_document=ReturnDocument.AFTER)
+    if registro.get("intentos", 0) >= MAX_INTENTOS:
+        db.intentos_login.update_one({"_id": clave_email}, {"$set": {
+            "intentos": 0, "bloqueado_hasta": momento + timedelta(minutes=BLOQUEO_MIN),
+            "expires_at": momento + timedelta(minutes=BLOQUEO_MIN * 2)}})
+        log(SERVICIO, "email_bloqueado", request_id=request.state.request_id)
+
+
 @app.post("/login", dependencies=[solo_gateway])
 def login(datos: LoginIn, request: Request):
     db = db_de(request)
-    cred = db.credentials.find_one({"email": datos.email.strip().lower()})
-    if cred and cred.get("bloqueado_hasta") and cred["bloqueado_hasta"] > ahora():
-        raise HTTPException(429, "Cuenta bloqueada temporalmente por intentos fallidos")
+    email = datos.email.strip().lower()
+    clave_email = sha256(email)
+    # El bloqueo se decide por email, no por cuenta: un email inexistente se
+    # bloquea igual que uno registrado, así el 429 no revela qué cuentas existen.
+    control = db.intentos_login.find_one({"_id": clave_email}, {"bloqueado_hasta": 1})
+    if control and control.get("bloqueado_hasta") and control["bloqueado_hasta"] > ahora():
+        raise HTTPException(429, "Demasiados intentos fallidos. Espera unos minutos e intenta de nuevo")
 
+    cred = db.credentials.find_one({"email": email})
     valido = verificar_clave(datos.password, cred["password_hash"] if cred else HASH_FICTICIO)
     if not cred or not valido or not cred.get("activo", True):
-        if cred:
-            # $inc atómico: intentos simultáneos no pueden "pisarse" y evadir el bloqueo.
-            actualizado = db.credentials.find_one_and_update(
-                {"_id": cred["_id"]}, {"$inc": {"intentos_fallidos": 1}},
-                projection={"intentos_fallidos": 1}, return_document=ReturnDocument.AFTER)
-            if actualizado and actualizado.get("intentos_fallidos", 0) >= MAX_INTENTOS:
-                db.credentials.update_one({"_id": cred["_id"]}, {"$set": {
-                    "intentos_fallidos": 0, "bloqueado_hasta": ahora() + timedelta(minutes=BLOQUEO_MIN)}})
-                log(SERVICIO, "cuenta_bloqueada", request_id=request.state.request_id, user_id=cred["_id"])
+        registrar_fallo(db, clave_email, request)
         raise HTTPException(401, "Credenciales inválidas")
 
-    db.credentials.update_one({"_id": cred["_id"]}, {"$set": {"intentos_fallidos": 0, "bloqueado_hasta": None}})
+    db.intentos_login.delete_one({"_id": clave_email})
     token = secrets.token_urlsafe(32)
     db.sessions.insert_one({
         "_id": sha256(token), "user_id": cred["_id"], "roles": cred["roles"],
@@ -204,9 +219,11 @@ def confirmar_reset(datos: ResetConfirmIn, request: Request):
     if not registro:
         raise HTTPException(400, "Enlace inválido o vencido")
     db.credentials.update_one({"_id": registro["user_id"]},
-                              {"$set": {"password_hash": hash_clave(datos.password), "intentos_fallidos": 0,
-                                        "bloqueado_hasta": None}})
+                              {"$set": {"password_hash": hash_clave(datos.password)}})
     db.sessions.delete_many({"user_id": registro["user_id"]})  # revoca sesiones abiertas
+    cred = db.credentials.find_one({"_id": registro["user_id"]}, {"email": 1})
+    if cred:
+        db.intentos_login.delete_one({"_id": sha256(cred["email"])})
     return {"mensaje": "Contraseña actualizada"}
 
 

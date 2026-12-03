@@ -37,6 +37,7 @@ def iniciar(app):
 
 
 def detener(app):
+    app.state.grpc.detener_recuperacion.set()
     app.state.grpc.stop(grace=2)
 
 

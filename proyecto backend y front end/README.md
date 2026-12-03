@@ -163,6 +163,7 @@ npm test
 | `tests/test_02_seguridad.py` | Sin sesión, logout, roles, CSRF, pedidos/direcciones ajenos, acceso directo a servicios internos, identidad falsificada, precio manipulado, webhook falsificado, logs sin secretos, cabeceras de seguridad |
 | `tests/test_03_negocio.py` | Flujo completo de compra, pago duplicado, stock insuficiente, reserva atómica, anulación y expiración que devuelven stock, idempotencia, transiciones de estado, analítica |
 | `tests/test_04_graphql_grpc_resiliencia.py` | Agregación GraphQL de 3+ servicios, límites de costo, gRPC mTLS y autorización por método, caída de Inventory, Payments, Analytics, proveedor y Vault |
+| `tests/test_05_riesgos_concurrencia.py` | Cupo de pedidos pendientes con pedidos simultáneos, bloqueo de login también para emails inexistentes (sin enumerar cuentas), recuperación de reservas gRPC a medio aplicar |
 | `tests/test_99_limite_solicitudes.py` | Rate limit del login |
 | `backend/graphql_gateway/test/limites.test.js` | Profundidad y costo de consultas, comparación segura de secretos |
 

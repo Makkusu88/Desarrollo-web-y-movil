@@ -71,7 +71,7 @@ python -m pytest
 cd backend\graphql_gateway; npm test; cd ..\..
 ```
 
-Esperado: `52 passed` en pytest y `pass 7` en npm.
+Esperado: `55 passed` en pytest y `pass 7` en npm.
 
 > El script crea cuentas desechables `verif-xxxx@verificacion.test`. Si lo ejecutas más de
 > dos veces en el mismo minuto, el rate limit de login (20 por minuto) responderá 429: espera
@@ -224,7 +224,10 @@ Invoke-Api POST "$API/auth/login" @{email=$correo; password='Verifica2026'}
 ```
 
 **Esperado:** registro `HTTP 201`, cinco `HTTP 401` y el último login, **con la contraseña
-correcta**, `HTTP 429` con `Cuenta bloqueada temporalmente por intentos fallidos`.
+correcta**, `HTTP 429` con `Demasiados intentos fallidos. Espera unos minutos e intenta de nuevo`.
+
+El bloqueo se aplica por email, exista o no la cuenta: un email que nadie registró
+también recibe `HTTP 429` al sexto intento, así la respuesta no revela qué cuentas existen.
 
 La parte *simultánea* (los 5 intentos en el mismo instante, que es lo que fallaba antes)
 la prueba el punto 5 del script automático, que lanza los 5 intentos en paralelo.
@@ -290,4 +293,4 @@ Código: `backend/payments_service/main.py`, función `iniciar_pago`.
 pruebas y la checklist de 14 puntos de la defensa técnica, cada uno con su código y su prueba.
 
 **Prueba:** que otra persona del equipo, en otro PC, siga **solo** el README desde la sección 2
-hasta la 5 y obtenga `Sistema listo.` y `52 passed`.
+hasta la 5 y obtenga `Sistema listo.` y `55 passed`.

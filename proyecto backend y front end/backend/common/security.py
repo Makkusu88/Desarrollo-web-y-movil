@@ -67,13 +67,26 @@ def verificar_identidad(clave_publica_pem: str, carga: str, firma: str) -> Ident
 def servicio_llamador(*permitidos: str):
 
     def dependencia(request: Request) -> str:
+        from common.web import log  # import diferido: common.web importa este módulo
+
         servicio = request.headers.get(CABECERA_SERVICIO, "")
         secreto = request.headers.get(CABECERA_SECRETO, "")
+        destino = request.app.state.servicio
+        rid = getattr(request.state, "request_id", None)
         if servicio not in permitidos:
+            # Solo se registra el nombre declarado (recortado); nunca el secreto recibido.
+            log(destino, "verificacion_secreto", request_id=rid, resultado="LLAMADA_IMPEDIDA",
+                motivo="componente no permitido", componente_declarado=servicio[:30] or None,
+                permitidos=list(permitidos), ruta=request.url.path)
             raise HTTPException(403, "Componente no autorizado")
         esperado = request.app.state.secretos.opcional(f"in_{servicio}")
         if not esperado or not secrets.compare_digest(secreto, esperado):
+            log(destino, "verificacion_secreto", request_id=rid, resultado="LLAMADA_IMPEDIDA",
+                motivo="secreto no coincide con el de Vault", componente_declarado=servicio,
+                ruta=request.url.path)
             raise HTTPException(403, "Componente no autorizado")
+        log(destino, "verificacion_secreto", request_id=rid, resultado="LLAMADA_PERMITIDA",
+            componente=servicio, fuente_secreto="Vault", ruta=request.url.path)
         request.state.llamador = servicio
         return servicio
 
@@ -85,8 +98,19 @@ def _identidad_desde_request(request: Request) -> Identidad | None:
     firma = request.headers.get(CABECERA_FIRMA)
     if not carga or not firma:
         return None
+    from common.web import log  # import diferido: common.web importa este módulo
+
+    destino = request.app.state.servicio
+    rid = getattr(request.state, "request_id", None)
     clave_publica = request.app.state.secretos.get("identity_public_key")
-    return verificar_identidad(clave_publica, carga, firma)
+    try:
+        identidad = verificar_identidad(clave_publica, carga, firma)
+    except HTTPException as exc:
+        log(destino, "verificacion_identidad", request_id=rid, resultado="RECHAZADA", motivo=exc.detail)
+        raise
+    log(destino, "verificacion_identidad", request_id=rid, resultado="FIRMA_VALIDA", user_id=identidad.user_id,
+        roles=identidad.roles, clave="identity_public_key (Vault)")
+    return identidad
 
 
 def identidad_opcional(request: Request) -> Identidad | None:

@@ -8,7 +8,7 @@ from pathlib import Path
 
 from fastapi import Depends, HTTPException, Request
 from pydantic import BaseModel, Field, field_validator
-from pymongo import ASCENDING
+from pymongo import ASCENDING, ReturnDocument
 from pymongo.errors import DuplicateKeyError
 
 from common.config import RUNTIME_DIR
@@ -140,12 +140,14 @@ def login(datos: LoginIn, request: Request):
     valido = verificar_clave(datos.password, cred["password_hash"] if cred else HASH_FICTICIO)
     if not cred or not valido or not cred.get("activo", True):
         if cred:
-            intentos = cred.get("intentos_fallidos", 0) + 1
-            cambios = {"intentos_fallidos": intentos}
-            if intentos >= MAX_INTENTOS:
-                cambios = {"intentos_fallidos": 0, "bloqueado_hasta": ahora() + timedelta(minutes=BLOQUEO_MIN)}
+            # $inc atómico: intentos simultáneos no pueden "pisarse" y evadir el bloqueo.
+            actualizado = db.credentials.find_one_and_update(
+                {"_id": cred["_id"]}, {"$inc": {"intentos_fallidos": 1}},
+                projection={"intentos_fallidos": 1}, return_document=ReturnDocument.AFTER)
+            if actualizado and actualizado.get("intentos_fallidos", 0) >= MAX_INTENTOS:
+                db.credentials.update_one({"_id": cred["_id"]}, {"$set": {
+                    "intentos_fallidos": 0, "bloqueado_hasta": ahora() + timedelta(minutes=BLOQUEO_MIN)}})
                 log(SERVICIO, "cuenta_bloqueada", request_id=request.state.request_id, user_id=cred["_id"])
-            db.credentials.update_one({"_id": cred["_id"]}, {"$set": cambios})
         raise HTTPException(401, "Credenciales inválidas")
 
     db.credentials.update_one({"_id": cred["_id"]}, {"$set": {"intentos_fallidos": 0, "bloqueado_hasta": None}})
@@ -163,7 +165,11 @@ def login(datos: LoginIn, request: Request):
 def introspect(datos: TokenIn, request: Request):
     sesion = db_de(request).sessions.find_one({"_id": sha256(datos.token)})
     if not sesion or sesion["expires_at"] <= ahora():
+        log(SERVICIO, "validacion_token", request_id=request.state.request_id, solicitado_por="gateway",
+            resultado="RECHAZADO", motivo="sesion inexistente o expirada")
         return {"active": False}
+    log(SERVICIO, "validacion_token", request_id=request.state.request_id, solicitado_por="gateway",
+        resultado="VALIDO", user_id=sesion["user_id"], roles=sesion["roles"])
     return {"active": True, "user_id": sesion["user_id"], "roles": sesion["roles"],
             "expires_at": sesion["expires_at"].isoformat()}
 

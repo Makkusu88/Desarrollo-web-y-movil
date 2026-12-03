@@ -30,9 +30,13 @@ export async function secretos() {
   return cache;
 }
 
-function igualSeguro(a, b) {
-  const x = Buffer.from(a ?? '');
-  const y = Buffer.from(b ?? '');
+// Comparación en tiempo constante. Un secreto esperado vacío o ausente (p. ej. si
+// falta en Vault) NUNCA autoriza: sin esta guarda, '' === '' daría acceso.
+export function igualSeguro(recibido, esperado) {
+  if (typeof esperado !== 'string' || esperado.length === 0) return false;
+  if (typeof recibido !== 'string' || recibido.length === 0) return false;
+  const x = Buffer.from(recibido);
+  const y = Buffer.from(esperado);
   return x.length === y.length && timingSafeEqual(x, y);
 }
 
@@ -46,10 +50,12 @@ export function verificarIdentidad(headers, s) {
   const carga = headers['x-identity'];
   const firma = headers['x-identity-sig'];
   if (!carga || !firma) return null;
+  if (typeof carga !== 'string' || typeof firma !== 'string' || carga.length > 2048 || firma.length > 256) return null;
   const clave = createPublicKey(s.identity_public_key);
   if (!verify(null, Buffer.from(carga), clave, Buffer.from(firma, 'base64url'))) return null;
   const ctx = JSON.parse(Buffer.from(carga, 'base64url').toString());
-  if (!ctx.exp || ctx.exp * 1000 < Date.now()) return null;
+  if (typeof ctx.sub !== 'string' || !ctx.sub) return null;
+  if (!Number.isFinite(ctx.exp) || ctx.exp * 1000 < Date.now()) return null;
   return {
     userId: ctx.sub,
     roles: (ctx.roles ?? []).filter((r) => ROLES_VALIDOS.has(r)),

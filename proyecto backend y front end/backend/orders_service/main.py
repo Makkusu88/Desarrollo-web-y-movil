@@ -184,9 +184,14 @@ def crear_pedido(datos: PedidoIn, request: Request, ident: Identidad = Depends(c
     try:
         db.orders.insert_one(doc)
     except DuplicateKeyError:
-        # Doble envío simultáneo con la misma Idempotency-Key: gana el primero.
         inventario.liberar(order_id, rid)
-        return a_dto(db.orders.find_one({"user_id": ident.user_id, "idempotency_key": idempotency_key}), ident)
+        previo = (db.orders.find_one({"user_id": ident.user_id, "idempotency_key": idempotency_key})
+                  if idempotency_key else None)
+        if previo:
+            # Doble envío simultáneo con la misma Idempotency-Key: gana el primero.
+            return a_dto(previo, ident)
+        # Colisión del identificador aleatorio (muy improbable): el cliente puede reintentar.
+        raise HTTPException(409, "No fue posible registrar el pedido; vuelve a intentarlo")
     except Exception:
         inventario.liberar(order_id, rid)
         raise

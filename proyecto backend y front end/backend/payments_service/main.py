@@ -3,7 +3,7 @@ import hmac
 import json
 import secrets
 import time
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
 
 import httpx
 from fastapi import Depends, Header, HTTPException, Query, Request
@@ -72,6 +72,13 @@ def iniciar_pago(datos: PagoIn, request: Request, ident: Identidad = Depends(cli
         raise HTTPException(404, "Pedido no encontrado")
     if pedido["estado"] != "PENDIENTE_PAGO":
         raise HTTPException(409, f"El pedido está {pedido['estado']} y no admite un nuevo pago")
+    # El pedido puede seguir PENDIENTE_PAGO unos segundos después de vencer (la
+    # mantención corre cada 10 s): no se cobra algo que terminaría en reembolso.
+    expira = datetime.fromisoformat(pedido["expira_en"]) if pedido.get("expira_en") else None
+    if expira and expira.tzinfo is None:
+        expira = expira.replace(tzinfo=timezone.utc)
+    if expira and expira <= ahora():
+        raise HTTPException(409, "El plazo para pagar este pedido venció")
 
     vigente = db.payments.find_one({"order_id": datos.order_id, "estado": "INICIADO",
                                     "creado_en": {"$gt": ahora() - timedelta(minutes=10)}})

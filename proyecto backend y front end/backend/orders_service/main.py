@@ -73,6 +73,12 @@ def iniciar(app):
     db.orders.create_index([("actualizado_en", ASCENDING)])
     db.orders.create_index([("user_id", ASCENDING), ("idempotency_key", ASCENDING)], unique=True,
                            partialFilterExpression={"idempotency_key": {"$type": "string"}})
+    # Cupo de pedidos pendientes: cada PENDIENTE_PAGO ocupa un slot 0..MAX_PENDIENTES-1
+    # único por usuario. Al cambiar de estado el documento sale del índice y el
+    # slot queda libre solo. Así el límite no depende de contar y luego insertar.
+    db.orders.create_index([("user_id", ASCENDING), ("slot_pendiente", ASCENDING)], unique=True,
+                           name="cupo_pendientes",
+                           partialFilterExpression={"estado": "PENDIENTE_PAGO", "slot_pendiente": {"$exists": True}})
     app.state.db = db
     app.state.inventario = InventarioGrpc(app.state.secretos)
     app.state.detener = threading.Event()
@@ -133,6 +139,29 @@ def cotizar(datos: CotizacionIn, request: Request):
     return {"items": lineas_dict(cot), "subtotal": cot.subtotal}
 
 
+def insertar_con_cupo(db, doc: dict) -> dict | None:
+    """Inserta el pedido ocupando un slot libre del cupo de pendientes.
+    Devuelve el pedido previo si la Idempotency-Key ya se usó, None si insertó.
+    Pedidos simultáneos compiten por los mismos slots y el índice único deja
+    entrar solo a MAX_PENDIENTES, aunque todos hayan pasado el conteo previo."""
+    for slot in range(MAX_PENDIENTES):
+        doc["slot_pendiente"] = slot
+        try:
+            db.orders.insert_one(doc)
+            return None
+        except DuplicateKeyError as exc:
+            patron = (exc.details or {}).get("keyPattern", {})
+            if "slot_pendiente" in patron:
+                continue  # slot ocupado por otro pendiente: probar el siguiente
+            if "idempotency_key" in patron:
+                previo = db.orders.find_one({"user_id": doc["user_id"], "idempotency_key": doc["idempotency_key"]})
+                if previo:
+                    return previo
+            # Colisión del identificador aleatorio (muy improbable): el cliente puede reintentar.
+            raise HTTPException(409, "No fue posible registrar el pedido; vuelve a intentarlo")
+    raise HTTPException(409, "Tienes demasiados pedidos pendientes de pago")
+
+
 @app.post("/orders", status_code=201, dependencies=[Depends(servicio_llamador("gateway"))])
 def crear_pedido(datos: PedidoIn, request: Request, ident: Identidad = Depends(cliente),
                  idempotency_key: str | None = Header(default=None, max_length=64)):
@@ -182,14 +211,14 @@ def crear_pedido(datos: PedidoIn, request: Request, ident: Identidad = Depends(c
     if idempotency_key:
         doc["idempotency_key"] = idempotency_key
     try:
-        db.orders.insert_one(doc)
-    except DuplicateKeyError:
-        # Doble envío simultáneo con la misma Idempotency-Key: gana el primero.
-        inventario.liberar(order_id, rid)
-        return a_dto(db.orders.find_one({"user_id": ident.user_id, "idempotency_key": idempotency_key}), ident)
+        previo = insertar_con_cupo(db, doc)
     except Exception:
         inventario.liberar(order_id, rid)
         raise
+    if previo is not None:
+        inventario.liberar(order_id, rid)
+        # Doble envío simultáneo con la misma Idempotency-Key: gana el primero.
+        return a_dto(previo, ident)
     log(SERVICIO, "pedido_creado", request_id=rid, pedido=order_id, total=doc["total"])
     return a_dto(doc, ident)
 

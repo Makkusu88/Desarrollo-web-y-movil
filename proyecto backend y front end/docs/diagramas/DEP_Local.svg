@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2330" height="1330" viewBox="0 0 2330 1330" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="punta" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#555555"/></marker></defs>
+<rect width="2330" height="1330" fill="#fff"/>
+<rect x="20" y="78" width="2290" height="1232" rx="6" fill="none" stroke="#888" stroke-width="1.5"/>
+<rect x="40" y="470" width="300" height="220" rx="6" fill="none" stroke="#888" stroke-width="1.5"/>
+<rect x="60" y="525" width="260" height="140" rx="5" fill="#438DD5" stroke="#2E6295"/>
+<text x="190.0" y="549" font-size="16" fill="#fff" font-weight="bold" text-anchor="middle" font-style="normal">Frontend responsivo</text>
+<text x="190.0" y="566" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle" font-style="italic">[HTML, CSS y JavaScript]</text>
+<text x="190.0" y="587" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle" font-style="normal">Interfaz para visitantes,</text>
+<text x="190.0" y="602" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle" font-style="normal">clientes, staff y</text>
+<text x="190.0" y="617" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle" font-style="normal">administradores.</text>
+<rect x="40" y="790" width="300" height="190" rx="6" fill="none" stroke="#888" stroke-width="1.5"/>
+<rect x="60" y="850" width="260" height="110" rx="5" fill="#438DD5" stroke="#2E6295"/>
+<text x="190.0" y="874" font-size="16" fill="#fff" font-weight="bold" text-anchor="middle" font-style="normal">Archivos del frontend</text>
+<text x="190.0" y="891" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle" font-style="italic">[carpeta frontend/]</text>
+<text x="190.0" y="912" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle" font-style="normal">HTML, CSS, JavaScript</text>
+<text x="190.0" y="927" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle" font-style="normal">e imágenes.</text>
+<rect x="400" y="470" width="300" height="220" rx="6" fill="none" stroke="#888" stroke-width="1.5"/>
+<rect x="420" y="525" width="260" height="140" rx="5" fill="#438DD5" stroke="#2E6295"/>
+<text x="550.0" y="549" font-size="16" fill="#fff" font-weight="bold" text-anchor="middle" font-style="normal">API Gateway</text>
+<text x="550.0" y="566" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle" font-style="italic">[Python, FastAPI]</text>
+<text x="550.0" y="587" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle" font-style="normal">Único punto público. Valida la</text>
+<text x="550.0" y="602" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle" font-style="normal">sesión, roles, anti-CSRF y límites</text>
+<text x="550.0" y="617" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle" font-style="normal">de uso, y firma la identidad.</text>
+<rect x="790" y="250" width="1090" height="770" rx="6" fill="none" stroke="#888" stroke-width="1.5"/>
+<rect x="860" y="310" width="260" height="110" rx="5" fill="#438DD5" stroke="#2E6295"/>
+<text x="990.0" y="334" font-size="16" fill="#fff" font-weight="bold" text-anchor="middle" font-style="normal">Auth Service</text>
+<text x="990.0" y="351" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle" font-style="italic">[Python, FastAPI, :8101]</text>
+<text x="990.0" y="372" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle" font-style="normal">Registra, autentica y emite</text>
+<text x="990.0" y="387" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle" font-style="normal">y valida sesiones.</text>
+<rect x="860" y="700" width="260" height="110" rx="5" fill="#438DD5" stroke="#2E6295"/>
+<text x="990.0" y="724" font-size="16" fill="#fff" font-weight="bold" text-anchor="middle" font-style="normal">GraphQL Gateway</text>
+<text x="990.0" y="741" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle" font-style="italic">[Node.js, Apollo Server, :4000]</text>
+<text x="990.0" y="762" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle" font-style="normal">Agrega datos de varios subsistemas</text>
+<text x="990.0" y="777" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle" font-style="normal">con límites de profundidad y costo.</text>
+<rect x="1210" y="450" width="640" height="540" rx="6" fill="none" stroke="#888" stroke-width="1.5" stroke-dasharray="8 5"/>
+<rect x="1240" y="510" width="250" height="100" rx="5" fill="#438DD5" stroke="#2E6295"/>
+<text x="1365.0" y="534" font-size="16" fill="#fff" font-weight="bold" text-anchor="middle" font-style="normal">clients</text>
+<text x="1365.0" y="551" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle" font-style="italic">[Python, FastAPI, :8102]</text>
+<text x="1365.0" y="572" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle" font-style="normal">Perfiles y direcciones.</text>
+<rect x="1240" y="670" width="250" height="100" rx="5" fill="#438DD5" stroke="#2E6295"/>
+<text x="1365.0" y="694" font-size="16" fill="#fff" font-weight="bold" text-anchor="middle" font-style="normal">orders</text>
+<text x="1365.0" y="711" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle" font-style="italic">[Python, FastAPI, :8104]</text>
+<text x="1365.0" y="732" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle" font-style="normal">Cotiza, crea y controla</text>
+<text x="1365.0" y="747" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle" font-style="normal">los pedidos.</text>
+<rect x="1240" y="830" width="250" height="100" rx="5" fill="#438DD5" stroke="#2E6295"/>
+<text x="1365.0" y="854" font-size="16" fill="#fff" font-weight="bold" text-anchor="middle" font-style="normal">inventory</text>
+<text x="1365.0" y="871" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle" font-style="italic">[FastAPI :8103 y gRPC :50051]</text>
+<text x="1365.0" y="892" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle" font-style="normal">Catálogo, stock y reservas.</text>
+<rect x="1600" y="670" width="230" height="100" rx="5" fill="#438DD5" stroke="#2E6295"/>
+<text x="1715.0" y="694" font-size="16" fill="#fff" font-weight="bold" text-anchor="middle" font-style="normal">analytics</text>
+<text x="1715.0" y="711" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle" font-style="italic">[Python, FastAPI, :8106]</text>
+<text x="1715.0" y="732" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle" font-style="normal">Copia seudonimizada de</text>
+<text x="1715.0" y="747" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle" font-style="normal">pedidos y reportes.</text>
+<rect x="1600" y="830" width="230" height="100" rx="5" fill="#438DD5" stroke="#2E6295"/>
+<text x="1715.0" y="854" font-size="16" fill="#fff" font-weight="bold" text-anchor="middle" font-style="normal">payments</text>
+<text x="1715.0" y="871" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle" font-style="italic">[Python, FastAPI, :8105]</text>
+<text x="1715.0" y="892" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle" font-style="normal">Inicia pagos y los confirma</text>
+<text x="1715.0" y="907" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle" font-style="normal">con el webhook firmado.</text>
+<rect x="1960" y="250" width="330" height="720" rx="6" fill="none" stroke="#888" stroke-width="1.5"/>
+<path d="M1995,314 A132.5,9 0 0 1 2260,314 L2260,366 A132.5,9 0 0 1 1995,366 Z" fill="#438DD5" stroke="#2E6295"/>
+<path d="M1995,314 A132.5,9 0 0 0 2260,314" fill="none" stroke="#2E6295"/>
+<text x="2127.5" y="341" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle" font-style="normal">ms_auth</text>
+<text x="2127.5" y="358" font-size="11" fill="#fff" font-weight="normal" text-anchor="middle" font-style="normal">Credenciales y sesiones</text>
+<path d="M1995,479 A132.5,9 0 0 1 2260,479 L2260,531 A132.5,9 0 0 1 1995,531 Z" fill="#438DD5" stroke="#2E6295"/>
+<path d="M1995,479 A132.5,9 0 0 0 2260,479" fill="none" stroke="#2E6295"/>
+<text x="2127.5" y="506" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle" font-style="normal">ms_clients</text>
+<text x="2127.5" y="523" font-size="11" fill="#fff" font-weight="normal" text-anchor="middle" font-style="normal">Perfiles y direcciones</text>
+<path d="M1995,564 A132.5,9 0 0 1 2260,564 L2260,616 A132.5,9 0 0 1 1995,616 Z" fill="#438DD5" stroke="#2E6295"/>
+<path d="M1995,564 A132.5,9 0 0 0 2260,564" fill="none" stroke="#2E6295"/>
+<text x="2127.5" y="591" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle" font-style="normal">ms_orders</text>
+<text x="2127.5" y="608" font-size="11" fill="#fff" font-weight="normal" text-anchor="middle" font-style="normal">Pedidos e historial</text>
+<path d="M1995,649 A132.5,9 0 0 1 2260,649 L2260,701 A132.5,9 0 0 1 1995,701 Z" fill="#438DD5" stroke="#2E6295"/>
+<path d="M1995,649 A132.5,9 0 0 0 2260,649" fill="none" stroke="#2E6295"/>
+<text x="2127.5" y="676" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle" font-style="normal">ms_inventory</text>
+<text x="2127.5" y="693" font-size="11" fill="#fff" font-weight="normal" text-anchor="middle" font-style="normal">Productos, stock y reservas</text>
+<path d="M1995,734 A132.5,9 0 0 1 2260,734 L2260,786 A132.5,9 0 0 1 1995,786 Z" fill="#438DD5" stroke="#2E6295"/>
+<path d="M1995,734 A132.5,9 0 0 0 2260,734" fill="none" stroke="#2E6295"/>
+<text x="2127.5" y="761" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle" font-style="normal">ms_analytics</text>
+<text x="2127.5" y="778" font-size="11" fill="#fff" font-weight="normal" text-anchor="middle" font-style="normal">Hechos de venta</text>
+<path d="M1995,819 A132.5,9 0 0 1 2260,819 L2260,871 A132.5,9 0 0 1 1995,871 Z" fill="#438DD5" stroke="#2E6295"/>
+<path d="M1995,819 A132.5,9 0 0 0 2260,819" fill="none" stroke="#2E6295"/>
+<text x="2127.5" y="846" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle" font-style="normal">ms_payments</text>
+<text x="2127.5" y="863" font-size="11" fill="#fff" font-weight="normal" text-anchor="middle" font-style="normal">Pagos y eventos del webhook</text>
+<rect x="860" y="1060" width="440" height="195" rx="6" fill="none" stroke="#888" stroke-width="1.5"/>
+<rect x="880" y="1112" width="400" height="128" rx="5" fill="#1168BD" stroke="#2E6295"/>
+<text x="1080.0" y="1136" font-size="16" fill="#fff" font-weight="bold" text-anchor="middle" font-style="normal">Gestor de secretos</text>
+<text x="1080.0" y="1153" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle" font-style="italic">[Vault KV]</text>
+<text x="1080.0" y="1174" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle" font-style="normal">Credenciales de MongoDB, secretos entre servicios,</text>
+<text x="1080.0" y="1189" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle" font-style="normal">claves Ed25519, certificados mTLS y datos del</text>
+<text x="1080.0" y="1204" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle" font-style="normal">proveedor. Un token por proceso, que solo lee</text>
+<text x="1080.0" y="1219" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle" font-style="normal">sus propios secretos.</text>
+<rect x="1560" y="1060" width="310" height="190" rx="6" fill="none" stroke="#888" stroke-width="1.5" stroke-dasharray="8 5"/>
+<rect x="1580" y="1115" width="270" height="115" rx="5" fill="#8C8C8C" stroke="#2E6295"/>
+<text x="1715.0" y="1139" font-size="16" fill="#fff" font-weight="bold" text-anchor="middle" font-style="normal">Pasarela de pagos</text>
+<text x="1715.0" y="1156" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle" font-style="italic">[Python, FastAPI]</text>
+<text x="1715.0" y="1177" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle" font-style="normal">Crea la sesión de pago y avisa el</text>
+<text x="1715.0" y="1192" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle" font-style="normal">resultado por webhook firmado.</text>
+<rect x="840" y="95" width="300" height="140" rx="6" fill="none" stroke="#888" stroke-width="1.5" stroke-dasharray="8 5"/>
+<rect x="860" y="148" width="260" height="78" rx="5" fill="#8C8C8C" stroke="#2E6295"/>
+<text x="990.0" y="172" font-size="16" fill="#fff" font-weight="bold" text-anchor="middle" font-style="normal">Bandeja simulada</text>
+<text x="990.0" y="189" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle" font-style="italic">[archivos .eml]</text>
+<text x="990.0" y="210" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle" font-style="normal">Correos de recuperación.</text>
+<path d="M300,665 L300,850" fill="none" stroke="#fff" stroke-width="7"/>
+<path d="M300,665 L300,850" fill="none" stroke="#555555" stroke-width="1.6" marker-end="url(#punta)"/>
+<path d="M320,595 L420,595" fill="none" stroke="#fff" stroke-width="7"/>
+<path d="M320,595 L420,595" fill="none" stroke="#555555" stroke-width="1.6" marker-end="url(#punta)"/>
+<path d="M650,525 L650,385 L860,385" fill="none" stroke="#fff" stroke-width="7"/>
+<path d="M650,525 L650,385 L860,385" fill="none" stroke="#555555" stroke-width="1.6" marker-end="url(#punta)"/>
+<path d="M680,595 L1210,595" fill="none" stroke="#fff" stroke-width="7"/>
+<path d="M680,595 L1210,595" fill="none" stroke="#555555" stroke-width="1.6" marker-end="url(#punta)"/>
+<path d="M680,640 L745,640 L745,755 L860,755" fill="none" stroke="#fff" stroke-width="7"/>
+<path d="M680,640 L745,640 L745,755 L860,755" fill="none" stroke="#555555" stroke-width="1.6" marker-end="url(#punta)"/>
+<path d="M990,310 L990,226" fill="none" stroke="#fff" stroke-width="7"/>
+<path d="M990,310 L990,226" fill="none" stroke="#555555" stroke-width="1.6" marker-end="url(#punta)"/>
+<path d="M1120,340 L1995,340" fill="none" stroke="#fff" stroke-width="7"/>
+<path d="M1120,340 L1995,340" fill="none" stroke="#555555" stroke-width="1.6" marker-end="url(#punta)"/>
+<path d="M1120,400 L1365,400 L1365,510" fill="none" stroke="#fff" stroke-width="7"/>
+<path d="M1120,400 L1365,400 L1365,510" fill="none" stroke="#555555" stroke-width="1.6" marker-end="url(#punta)"/>
+<path d="M1120,755 L1210,755" fill="none" stroke="#fff" stroke-width="7"/>
+<path d="M1120,755 L1210,755" fill="none" stroke="#555555" stroke-width="1.6" marker-end="url(#punta)"/>
+<path d="M1365,670 L1365,610" fill="none" stroke="#fff" stroke-width="7"/>
+<path d="M1365,670 L1365,610" fill="none" stroke="#555555" stroke-width="1.6" marker-end="url(#punta)"/>
+<path d="M1365,770 L1365,830" fill="none" stroke="#fff" stroke-width="7"/>
+<path d="M1365,770 L1365,830" fill="none" stroke="#555555" stroke-width="1.6" marker-end="url(#punta)"/>
+<path d="M1600,705 L1490,705" fill="none" stroke="#fff" stroke-width="7"/>
+<path d="M1600,705 L1490,705" fill="none" stroke="#555555" stroke-width="1.6" marker-end="url(#punta)"/>
+<path d="M1600,900 L1520,900 L1520,745 L1490,745" fill="none" stroke="#fff" stroke-width="7"/>
+<path d="M1600,900 L1520,900 L1520,745 L1490,745" fill="none" stroke="#555555" stroke-width="1.6" marker-end="url(#punta)"/>
+<path d="M1850,720 L1935,720" fill="none" stroke="#fff" stroke-width="7"/>
+<path d="M1850,720 L1935,720" fill="none" stroke="#555555" stroke-width="1.6"/>
+<path d="M1935,505 L1935,845" fill="none" stroke="#fff" stroke-width="7"/>
+<path d="M1935,505 L1935,845" fill="none" stroke="#555555" stroke-width="1.6"/>
+<path d="M1935,505 L1995,505" fill="none" stroke="#fff" stroke-width="7"/>
+<path d="M1935,505 L1995,505" fill="none" stroke="#555555" stroke-width="1.6" marker-end="url(#punta)"/>
+<path d="M1935,590 L1995,590" fill="none" stroke="#fff" stroke-width="7"/>
+<path d="M1935,590 L1995,590" fill="none" stroke="#555555" stroke-width="1.6" marker-end="url(#punta)"/>
+<path d="M1935,675 L1995,675" fill="none" stroke="#fff" stroke-width="7"/>
+<path d="M1935,675 L1995,675" fill="none" stroke="#555555" stroke-width="1.6" marker-end="url(#punta)"/>
+<path d="M1935,760 L1995,760" fill="none" stroke="#fff" stroke-width="7"/>
+<path d="M1935,760 L1995,760" fill="none" stroke="#555555" stroke-width="1.6" marker-end="url(#punta)"/>
+<path d="M1935,845 L1995,845" fill="none" stroke="#fff" stroke-width="7"/>
+<path d="M1935,845 L1995,845" fill="none" stroke="#555555" stroke-width="1.6" marker-end="url(#punta)"/>
+<path d="M1080,1020 L1080,1112" fill="none" stroke="#fff" stroke-width="7"/>
+<path d="M1080,1020 L1080,1112" fill="none" stroke="#555555" stroke-width="1.6" marker-end="url(#punta)"/>
+<path d="M600,665 L600,1176 L880,1176" fill="none" stroke="#fff" stroke-width="7"/>
+<path d="M600,665 L600,1176 L880,1176" fill="none" stroke="#555555" stroke-width="1.6" marker-end="url(#punta)"/>
+<path d="M1800,930 L1800,1115" fill="none" stroke="#fff" stroke-width="7"/>
+<path d="M1800,930 L1800,1115" fill="none" stroke="#555555" stroke-width="1.6" marker-end="url(#punta)"/>
+<path d="M1640,1230 L1640,1285 L480,1285 L480,665" fill="none" stroke="#fff" stroke-width="7"/>
+<path d="M1640,1230 L1640,1285 L480,1285 L480,665" fill="none" stroke="#555555" stroke-width="1.6" marker-end="url(#punta)"/>
+<rect x="40" y="1060" width="200" height="150" fill="#fff" stroke="#bbb"/>
+<rect x="50" y="1094" width="26" height="16" fill="#438DD5"/>
+<rect x="50" y="1120" width="26" height="16" fill="#8C8C8C"/>
+<rect x="50" y="1146" width="26" height="16" fill="none" stroke="#888"/>
+<path d="M50,1188 L76,1188" stroke="#555555" stroke-width="1.6" marker-end="url(#punta)"/>
+<text x="1165.0" y="34" font-size="26" fill="#333" font-weight="bold" text-anchor="middle" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Despliegue - Desarrollo local</text>
+<text x="1165.0" y="60" font-size="15" fill="#555" font-weight="normal" text-anchor="middle" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Ejecución local con run_all.py. Todos los procesos escuchan solo en 127.0.0.1</text>
+<text x="32" y="102" font-size="16" fill="#000" font-weight="bold" text-anchor="start" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Equipo de desarrollo</text>
+<text x="32" y="120" font-size="12" fill="#444" font-weight="normal" text-anchor="start" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">[Windows 11, Python 3.12, Node.js 26]</text>
+<text x="52" y="494" font-size="16" fill="#000" font-weight="bold" text-anchor="start" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Navegador local</text>
+<text x="52" y="512" font-size="12" fill="#444" font-weight="normal" text-anchor="start" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">[Google Chrome 158]</text>
+<text x="52" y="814" font-size="16" fill="#000" font-weight="bold" text-anchor="start" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Servidor de archivos estáticos</text>
+<text x="52" y="832" font-size="12" fill="#444" font-weight="normal" text-anchor="start" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">[python -m http.server, 127.0.0.1:8080]</text>
+<text x="412" y="494" font-size="16" fill="#000" font-weight="bold" text-anchor="start" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Proceso de entrada</text>
+<text x="412" y="512" font-size="12" fill="#444" font-weight="normal" text-anchor="start" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">[uvicorn, 127.0.0.1:8000]</text>
+<text x="802" y="274" font-size="16" fill="#000" font-weight="bold" text-anchor="start" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Procesos privados</text>
+<text x="802" y="292" font-size="12" fill="#444" font-weight="normal" text-anchor="start" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">[uvicorn y Node.js, solo aceptan credencial de servicio e identidad firmada]</text>
+<text x="1222" y="474" font-size="16" fill="#000" font-weight="bold" text-anchor="start" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Subsistemas de negocio</text>
+<text x="1222" y="492" font-size="12" fill="#444" font-weight="normal" text-anchor="start" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">[uno por proceso, cada uno con su propia base]</text>
+<text x="1972" y="274" font-size="16" fill="#000" font-weight="bold" text-anchor="start" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">MongoDB 9.0.4</text>
+<text x="1972" y="292" font-size="12" fill="#444" font-weight="normal" text-anchor="start" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">[127.0.0.1:27018, una base y un usuario por servicio]</text>
+<text x="872" y="1084" font-size="16" fill="#000" font-weight="bold" text-anchor="start" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">HashiCorp Vault 2.2.1</text>
+<text x="872" y="1102" font-size="12" fill="#444" font-weight="normal" text-anchor="start" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">[modo desarrollo, 127.0.0.1:8200]</text>
+<text x="1572" y="1084" font-size="16" fill="#000" font-weight="bold" text-anchor="start" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Doble de prueba: pagos</text>
+<text x="1572" y="1102" font-size="12" fill="#444" font-weight="normal" text-anchor="start" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">[provider_sim, 127.0.0.1:8300]</text>
+<text x="852" y="119" font-size="16" fill="#000" font-weight="bold" text-anchor="start" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Doble de prueba: correo</text>
+<text x="852" y="137" font-size="12" fill="#444" font-weight="normal" text-anchor="start" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">[carpeta outbox de la ejecución]</text>
+<text x="290" y="735" font-size="12" fill="#222" font-weight="bold" text-anchor="end" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Descarga la interfaz</text>
+<text x="290" y="750" font-size="11" fill="#555" font-weight="normal" text-anchor="end" font-style="italic" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">[HTTP :8080]</text>
+<text x="370" y="568" font-size="12" fill="#222" font-weight="bold" text-anchor="middle" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Envía solicitudes</text>
+<text x="370" y="583" font-size="11" fill="#555" font-weight="normal" text-anchor="middle" font-style="italic" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">[HTTP/JSON]</text>
+<text x="755" y="345" font-size="12" fill="#222" font-weight="bold" text-anchor="middle" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Valida la sesión</text>
+<text x="755" y="360" font-size="12" fill="#222" font-weight="bold" text-anchor="middle" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">y enruta /auth</text>
+<text x="755" y="375" font-size="11" fill="#555" font-weight="normal" text-anchor="middle" font-style="italic" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">[HTTP/JSON]</text>
+<text x="945" y="585" font-size="12" fill="#222" font-weight="bold" text-anchor="middle" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Enruta /api/v1 a clients, orders, inventory y payments</text>
+<text x="945" y="600" font-size="11" fill="#555" font-weight="normal" text-anchor="middle" font-style="italic" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">[HTTP/JSON + identidad firmada]</text>
+<text x="802" y="745" font-size="12" fill="#222" font-weight="bold" text-anchor="middle" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Enruta S30</text>
+<text x="802" y="760" font-size="11" fill="#555" font-weight="normal" text-anchor="middle" font-style="italic" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">[HTTP/GraphQL]</text>
+<text x="1000" y="272" font-size="12" fill="#222" font-weight="bold" text-anchor="start" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Escribe el correo de recuperación</text>
+<text x="1540" y="332" font-size="12" fill="#222" font-weight="bold" text-anchor="middle" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Lee y escribe credenciales y sesiones</text>
+<text x="1540" y="347" font-size="11" fill="#555" font-weight="normal" text-anchor="middle" font-style="italic" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">[MongoDB, usuario propio]</text>
+<text x="1240" y="392" font-size="12" fill="#222" font-weight="bold" text-anchor="middle" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Crea el perfil al registrarse</text>
+<text x="1240" y="407" font-size="11" fill="#555" font-weight="normal" text-anchor="middle" font-style="italic" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">[HTTP/JSON]</text>
+<text x="990" y="835" font-size="12" fill="#222" font-weight="bold" text-anchor="middle" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Consulta orders, inventory,</text>
+<text x="990" y="850" font-size="12" fill="#222" font-weight="bold" text-anchor="middle" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">payments y analytics</text>
+<text x="990" y="865" font-size="11" fill="#555" font-weight="normal" text-anchor="middle" font-style="italic" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">[HTTP/JSON + identidad firmada]</text>
+<text x="1375" y="645" font-size="12" fill="#222" font-weight="bold" text-anchor="start" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Obtiene dirección y contacto</text>
+<text x="1375" y="660" font-size="11" fill="#555" font-weight="normal" text-anchor="start" font-style="italic" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">[HTTP/JSON]</text>
+<text x="1375" y="797" font-size="12" fill="#222" font-weight="bold" text-anchor="start" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Reserva stock</text>
+<text x="1375" y="812" font-size="11" fill="#555" font-weight="normal" text-anchor="start" font-style="italic" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">[gRPC/mTLS]</text>
+<text x="1545" y="677" font-size="12" fill="#222" font-weight="bold" text-anchor="middle" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Copia pedidos</text>
+<text x="1545" y="692" font-size="12" fill="#222" font-weight="bold" text-anchor="middle" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">cada 15 s</text>
+<text x="1527" y="795" font-size="12" fill="#222" font-weight="bold" text-anchor="start" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Consulta</text>
+<text x="1527" y="810" font-size="12" fill="#222" font-weight="bold" text-anchor="start" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">y confirma</text>
+<text x="1527" y="825" font-size="12" fill="#222" font-weight="bold" text-anchor="start" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">el pedido</text>
+<text x="2125" y="912" font-size="12" fill="#222" font-weight="bold" text-anchor="middle" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Cada subsistema lee y escribe</text>
+<text x="2125" y="927" font-size="12" fill="#222" font-weight="bold" text-anchor="middle" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">solo su base</text>
+<text x="2125" y="942" font-size="11" fill="#555" font-weight="normal" text-anchor="middle" font-style="italic" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">[MongoDB, usuario propio]</text>
+<text x="1090" y="1045" font-size="12" fill="#222" font-weight="bold" text-anchor="start" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Cada proceso privado lee solo sus secretos</text>
+<text x="1090" y="1060" font-size="11" fill="#555" font-weight="normal" text-anchor="start" font-style="italic" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">[HTTP :8200, token propio]</text>
+<text x="740" y="1140" font-size="12" fill="#222" font-weight="bold" text-anchor="middle" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Lee sus secretos y la</text>
+<text x="740" y="1155" font-size="12" fill="#222" font-weight="bold" text-anchor="middle" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">clave de firma</text>
+<text x="740" y="1196" font-size="11" fill="#555" font-weight="normal" text-anchor="middle" font-style="italic" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">[HTTP :8200, token propio]</text>
+<text x="1790" y="1040" font-size="12" fill="#222" font-weight="bold" text-anchor="end" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Crea y verifica el pago</text>
+<text x="1790" y="1055" font-size="11" fill="#555" font-weight="normal" text-anchor="end" font-style="italic" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">[HTTP/JSON, API key]</text>
+<text x="1060" y="1276" font-size="12" fill="#222" font-weight="bold" text-anchor="middle" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Envía el resultado del pago por webhook firmado (S24)</text>
+<text x="1250" y="1276" font-size="11" fill="#555" font-weight="normal" text-anchor="start" font-style="italic" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">[HTTP, firma HMAC]</text>
+<text x="50" y="1082" font-size="13" fill="#000" font-weight="bold" text-anchor="start" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Leyenda</text>
+<text x="84" y="1107" font-size="12" fill="#000" font-weight="normal" text-anchor="start" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Contenedor del sistema</text>
+<text x="84" y="1133" font-size="12" fill="#000" font-weight="normal" text-anchor="start" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Doble de prueba</text>
+<text x="84" y="1159" font-size="12" fill="#000" font-weight="normal" text-anchor="start" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Nodo o proceso</text>
+<text x="84" y="1192" font-size="12" fill="#000" font-weight="normal" text-anchor="start" font-style="normal" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Llamada o acceso</text>
+</svg>

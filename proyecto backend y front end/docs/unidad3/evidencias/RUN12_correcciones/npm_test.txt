@@ -1,0 +1,19 @@
+
+> mrsandwich-graphql-gateway@1.0.0 test
+> node --test test/limites.test.js
+
+✔ mide la profundidad incluyendo fragmentos (3.1751ms)
+✔ la consulta real más profunda del frontend está dentro del límite (0.7798ms)
+✔ las listas paginadas multiplican el costo por su tamaño (0.4082ms)
+✔ el tamaño por variable también se considera (0.474ms)
+✔ muchos alias de una operación costosa superan el máximo (0.5928ms)
+✔ un tamaño no numérico por variable no anula el límite de costo (NaN) (0.2794ms)
+✔ un secreto esperado vacío o ausente nunca autoriza al llamador (0.2726ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 360.5815

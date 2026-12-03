@@ -10,12 +10,17 @@ export const COSTO_MAXIMO = 600;
 const COSTO_CAMPO = { resumenPedido: 10, misPedidos: 10, pedidosLocal: 10, panelAdmin: 20, producto: 2, pago: 2 };
 const LISTAS_PAGINADAS = new Set(['misPedidos', 'pedidosLocal']);
 
+// Valor usado cuando el argumento no es un entero finito: se asume el peor caso
+// para que un valor no numérico (NaN) no anule el cálculo de costo.
+export const TAMANO_PEOR_CASO = 1000;
+
 function argumentoEntero(nodo, nombre, porDefecto, variables) {
   const arg = nodo.arguments?.find((a) => a.name.value === nombre);
   if (!arg) return porDefecto;
-  if (arg.value.kind === Kind.INT) return Number(arg.value.value);
-  if (arg.value.kind === Kind.VARIABLE) return Number(variables?.[arg.value.name.value] ?? porDefecto);
-  return porDefecto;
+  let valor = porDefecto;
+  if (arg.value.kind === Kind.INT) valor = Number(arg.value.value);
+  else if (arg.value.kind === Kind.VARIABLE) valor = Number(variables?.[arg.value.name.value] ?? porDefecto);
+  return Number.isFinite(valor) ? valor : TAMANO_PEOR_CASO;
 }
 
 function medir(seleccion, fragmentos, variables, profundidad, visitados) {

@@ -163,3 +163,15 @@ def test_logs_sin_secretos_ni_credenciales():
     for prohibido in ("Bearer ", "sk_test_", "whsec_", "BEGIN PRIVATE KEY", "access_token", "mongo_password",
                       "Root Token", "Unseal Key"):
         assert prohibido not in contenido
+
+
+# Cabeceras de seguridad en todas las respuestas del API Gateway (incluidos errores)
+def test_cabeceras_de_seguridad_del_gateway(http, tokens):
+    for r in (http.get("/products"), http.get("/orders/me"), http.get("/no-existe"),
+              http.get("/clients/me", headers=tokens["ana"])):
+        assert r.headers["X-Content-Type-Options"] == "nosniff"
+        assert r.headers["X-Frame-Options"] == "DENY"
+        assert r.headers["Referrer-Policy"] == "no-referrer"
+        assert "frame-ancestors 'none'" in r.headers["Content-Security-Policy"]
+        assert r.headers["Cache-Control"] == "no-store"
+        assert r.headers["X-Request-ID"]

@@ -1,0 +1,17 @@
+[OK] 1. GraphQL rechaza llamadas directas sin la credencial del Gateway
+       sin secreto / secreto vacío / secreto inventado -> HTTP [403, 403, 403] (se espera [403, 403, 403]). El caso 'secreto ausente en Vault' lo cubre `npm test`.
+[OK] 2. GraphQL: un tamaño no numérico no se salta el límite de costo
+       tamano='abc' -> código QUERY_TOO_COSTLY (se espera QUERY_TOO_COSTLY, no BAD_USER_INPUT).
+[OK] 3. El Gateway no acumula memoria sin límite
+       tras 25 000 IPs: 9997 cubetas; tras 25 000 tokens: 4998 en caché (tope 10001).
+[OK] 4. Cabeceras de seguridad en todas las respuestas (200, 401 y 404)
+       todas presentes
+[OK] 5. Cinco intentos fallidos simultáneos bloquean la cuenta
+       intentos simultáneos -> [401, 401, 401, 401, 401]; luego con la clave correcta -> HTTP 429 (se espera 429: cuenta bloqueada 5 minutos).
+[OK] 6. Orders: colisión de ID de pedido responde 409 en vez de 500
+       no se puede provocar desde fuera (1 en 4 300 millones); se verifica que el manejo esté en el código. La idempotencia normal la prueba test_idempotency_key_evita_pedidos_duplicados.
+       (esperando 30 s a que venza el pedido PED-0942B90F...)
+[OK] 7. No se puede pagar un pedido vencido
+       HTTP 409, 'El plazo para pagar este pedido venció' -> rechazado por la corrección nueva (pedido vencido aún sin anular).
+
+Resultado: 7 de 7 comprobaciones correctas.

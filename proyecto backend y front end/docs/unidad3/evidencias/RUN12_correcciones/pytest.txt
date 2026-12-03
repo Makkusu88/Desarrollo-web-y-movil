@@ -1,0 +1,15 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.15, pytest-9.1.1, pluggy-1.7.0
+rootdir: C:\Users\maxfe\OneDrive\Documentos\GitHub\Desarrollo-web-y-movil\proyecto backend y front end
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.15.1
+collected 52 items
+
+tests\test_01_contratos.py ...........                                   [ 21%]
+tests\test_02_seguridad.py ................                              [ 51%]
+tests\test_03_negocio.py ...........                                     [ 73%]
+tests\test_04_graphql_grpc_resiliencia.py .............                  [ 98%]
+tests\test_99_limite_solicitudes.py .                                    [100%]
+
+======================= 52 passed in 156.47s (0:02:36) ========================

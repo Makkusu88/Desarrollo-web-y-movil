@@ -43,6 +43,25 @@ app.add_middleware(
 http = httpx.Client(timeout=TIMEOUT, limits=httpx.Limits(max_connections=200, max_keepalive_connections=100))
 _cubetas: dict[tuple, tuple[float, float]] = {}  # (ip, politica) -> (fichas, ultimo)
 _cache_tokens: dict[str, tuple[float, dict]] = {}
+# Tope de entradas en memoria: sin él, rotar IPs o tokens permitiría agotar la RAM.
+MAX_ENTRADAS_MEMORIA = 10_000
+
+
+def _podar_memoria(ahora: float):
+    if len(_cubetas) > MAX_ENTRADAS_MEMORIA:
+        # Una cubeta sin uso por 60 s ya está llena: borrarla no cambia el resultado.
+        for clave in [k for k, (_, ultimo) in _cubetas.items() if ahora - ultimo > 60]:
+            del _cubetas[clave]
+        if len(_cubetas) > MAX_ENTRADAS_MEMORIA:
+            # Ráfaga de muchas IPs en menos de 60 s: se conservan las más recientes.
+            recientes = sorted(_cubetas.items(), key=lambda kv: kv[1][1], reverse=True)[:MAX_ENTRADAS_MEMORIA // 2]
+            _cubetas.clear()
+            _cubetas.update(recientes)
+    if len(_cache_tokens) > MAX_ENTRADAS_MEMORIA:
+        for clave in [k for k, (vence, _) in _cache_tokens.items() if vence <= ahora]:
+            del _cache_tokens[clave]
+        if len(_cache_tokens) > MAX_ENTRADAS_MEMORIA:
+            _cache_tokens.clear()  # solo es caché: se vuelve a consultar al Auth Service
 
 
 def error(status: int, mensaje: str, rid: str, extra_headers: dict | None = None) -> JSONResponse:
@@ -55,6 +74,7 @@ def error(status: int, mensaje: str, rid: str, extra_headers: dict | None = None
 def permitir(ip: str, politica: str) -> bool:
     capacidad = LIMITES[politica]
     ahora = time.monotonic()
+    _podar_memoria(ahora)
     fichas, ultimo = _cubetas.get((ip, politica), (capacidad, ahora))
     fichas = min(capacidad, fichas + (ahora - ultimo) * capacidad / 60)
     permitido = fichas >= 1
@@ -108,6 +128,10 @@ def con_cabeceras_seguras(resp: Response, rid: str) -> Response:
     resp.headers["X-Request-ID"] = rid
     resp.headers["X-Content-Type-Options"] = "nosniff"
     resp.headers["Cache-Control"] = "no-store"
+    # La API solo entrega JSON: no debe renderizarse, enmarcarse ni filtrar la URL de origen.
+    resp.headers["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'"
+    resp.headers["X-Frame-Options"] = "DENY"
+    resp.headers["Referrer-Policy"] = "no-referrer"
     return resp
 
 
